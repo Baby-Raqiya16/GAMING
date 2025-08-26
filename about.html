@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <style>
+    /* body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+    } */
+      :root {
+  --bg-1: #0b0f17;
+  --bg-2: #131a28;
+  --glass: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --text: #eaf2ff;
+  --muted: #a8b0c2;
+  --accent: #cb031e; /* neon mint */
+  --accent-2: #c60a0a; /* electric purple */
+  --shadow: 0 15px 30px rgba(0,0,0,0.35);
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius: 12px;
+  --maxw: 1400px;
+  --speed: 280ms;
+}
+
+    * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(138,43,226,0.25), transparent 60%),
+    radial-gradient(1000px 700px at 110% 0%, rgba(0,245,212,0.15), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  min-height: 100dvh;
+}
+
+/* Utility classes */
+.container { width: min(92%, var(--maxw)); margin-inline: auto; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: 0.9rem 1.25rem; font-weight: 700;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  box-shadow: var(--shadow);
+  transition: transform var(--speed) ease, box-shadow var(--speed) ease, background var(--speed) ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+.btn-primary { border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#051014; }
+
+/* Header */
+header.header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 2rem;
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  position: sticky; top:0; z-index:1000;
+  border-bottom:1px solid var(--border);
+}
+header .logo { font-weight:800; font-size:1.6rem; color: var(--accent); }
+header .nav a { margin-left:1.5rem; padding:.5rem 1rem; border-radius: var(--radius); transition: 0.3s ease; }
+header .nav a.active, header .nav a:hover { background: rgba(255,255,255,0.08); }
+    header {
+      background: #0f3460;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color:  #f50029;;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color:  #930303;;
+    }
+
+    .about-section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      color:  #a70202;;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background: #0f3460;
+      padding: 20px;
+      border-radius: 15px;
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgb(193, 2, 30);
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid  #b10620;;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    /* Reviews Section */
+.reviews {
+  max-width: 1000px;
+  margin: 3rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+
+.reviews h2 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+.reviews-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.review-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow);
+  transition: transform var(--speed) ease;
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent);
+}
+
+.review-card p {
+  font-size: 1rem;
+  color: var(--text);
+  margin-bottom: .8rem;
+}
+
+.review-card h4 {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+    .cta-strip { display:flex; flex-direction:column; gap: .9rem; align-items:center; text-align:center; padding: 2rem; border-radius: var(--radius-xl); }
+    @media (min-width: 760px){ .cta-strip { flex-direction:row; justify-content:space-between; text-align:left; padding: 2rem 2.2rem; } }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0f3460;
+      margin-top: 40px;
+    }
+    /* Footer */
+ footer.site-footer { margin-top: 3rem; padding: 2.2rem 0; border-top: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.04)); }
+    .f-grid { display:grid; gap: 1.2rem; grid-template-columns: 1.2fr; }
+    .f-grid a { color: var(--muted); }
+    @media (min-width: 900px){ .f-grid { grid-template-columns: 1.2fr repeat(3, 1fr); } }
+    .copyright { color: var(--muted); margin-top: 1rem; font-size:.95rem; }
+footer.footer {
+  margin-top:3rem; padding:2rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.04));
+}
+footer .socials { margin-top:.8rem; display:flex; justify-content:center; gap:1rem; }
+footer .socials a { color: var(--muted); transition:0.3s ease; }
+footer .socials a:hover { color: var(--accent); }
+
+  </style>
+</head>
+<body>
+  <!-- <header>
+    <h1>About Our Gaming World</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header> -->
+  <header class="header">
+    <div class="logo">🎮 Game<span>Zone</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="about-section">
+    <h2>Who We Are</h2>
+    <p>
+      Welcome to our gaming platform!  We are a passionate team of developers and gamers 
+      who came together to create a space for fun, creativity, and connection.
+    </p>
+    <p>
+      Our mission is simple: bring joy to players worldwide by offering amazing games 
+      and experiences that you’ll never forget.
+    </p>
+
+    <div class="team">
+      <div class="card" onclick="showMessage('Raqiya')">
+        <img src="https://i.pinimg.com/736x/8f/db/bb/8fdbbb30167053c0c2e8682be02201ab.jpg" alt="Raqiya">
+        <h3>Farhiya Hassan</h3>
+        <p>Ceo / Founder</p>
+      </div>
+      <div class="card" onclick="showMessage('Sabirin - The Vibe Master 🔥')">
+        <img src="https://i.pinimg.com/736x/d7/b4/ad/d7b4ad05c4f6abe781273442e92989ef.jpg" alt="Sabirin">
+        <h3>Ali Hussein</h3>
+        <p>Developer & Creator Director</p>
+      </div>
+      <div class="card" onclick="showMessage('Mabel - The Code Queen 👑')">
+        <img src="https://i.pinimg.com/736x/b8/f7/6f/b8f76fc92d241d8b08f151300e563350.jpg" alt="Mabel">
+        <h3>Omar Ali</h3>
+        <p>Tech & Game designer</p>
+      </div>
+    </div>
+     <div class="team" style="margin-top: 20px;">
+      <div class="card" onclick="showMessage('Raqiya - The Visionary 💡')">
+        <img src="https://i.pinimg.com/736x/67/77/2c/67772c1110b354565fcc3e5bde56b14c.jpg" alt="Raqiya">
+        <h3>Asma Hashi</h3>
+        <p>Programmer</p>
+      </div>
+      <div class="card" onclick="showMessage('Sabirin - The Vibe Master 🔥')">
+        <img src="https://i.pinimg.com/736x/67/6c/81/676c81363aca138609163d377fd7f0c7.jpg" alt="Sabirin">
+        <h3>Sabirin Salah</h3>
+        <p>Art Director / Graphic Designer</p>
+      </div>
+      <div class="card" onclick="showMessage('Mabel - The Code Queen 👑')">
+        <img src="https://i.pinimg.com/736x/42/66/c1/4266c1a517d939410f87f9f600acf504.jpg" alt="Mabel">
+        <h3>Sumaya Hassan</h3>
+        <p>Community manager / PR</p>
+      </div>
+    </div>
+  </section>
+    <!-- Reviews Section -->
+  <section class="reviews">
+    <h2>What Players Say </h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p>"Absolutely love the clean design and fun games. GameZone feels like home!"</p>
+        <h4>- Aisha M.</h4>
+      </div>
+      <div class="review-card">
+        <p>"The community here is unmatched. Every event makes me come back for more 🔥"</p>
+        <h4>- Jamal K.</h4>
+      </div>
+      <div class="review-card">
+        <p>"Slick UI, easy to navigate, and games that actually slap. Respect 👏"</p>
+        <h4>- Layla R.</h4>
+      </div>
+    </div>
+    <!--  -->
+      <div class="reviews-grid" style="margin-top: 25px;">
+      <div class="review-card">
+        <p>"This looks so lovely and well put together, I really admire your style."</p>
+        <h4>- Hana A.</h4>
+      </div>
+      <div class="review-card">
+        <p>"Such a beautiful post, it has a calm and graceful feeling to it."</p>
+        <h4>- Abdi K.</h4>
+      </div>
+      <div class="review-card">
+        <p>"Truly elegant, you always have an eye for detail."</p>
+        <h4>- Ikram C.</h4>
+      </div>
+    </div>
+  </section>
+
+        <!-- CTA STRIP -->
+      <div class="glass cta-strip" style="margin-top:1.6rem;">
+        <div>
+          <h3 style="margin:.2rem 0 0">Unlock exclusive skins this weekend</h3>
+          <p class="lead" style="margin:.3rem 0 0;">Join events, climb the ladder, and earn cosmetic drops that actually pop.</p>
+        </div>
+        <a class="btn btn-primary" href="about.html">Learn More</a>
+      </div>
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <div class="brand" style="margin-bottom:.6rem;">
+            <span class="logo" aria-hidden="true"></span>
+            <strong>GameZone</strong>
+          </div>
+          <p class="lead">A polished gaming hub with smooth UI, clean code, and zero clutter.</p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Explore</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="games.html">Games</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Support</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="#">Help Center</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+          </nav>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Social</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="#">Twitter / X</a>
+            <a href="#">YouTube</a>
+            <a href="#">Discord</a>
+          </nav>
+        </div>
+      </div>
+      <div class="copyright">© 2025 GameZone. All rights reserved.</div>
+    </div>
+  </footer>
+  <!-- <footer>
+    <p>&copy; 2025 Gaming World. All rights reserved.</p>
+  </footer> -->
+
+  <script>
+    function showMessage(name) {
+      alert("Meet " + name);
+    }
+  </script>
+</body>
+</html>

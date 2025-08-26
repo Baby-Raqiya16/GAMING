@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games - Gaming World</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <style>
+    :root {
+  --bg-1: #0b0f17;
+  --bg-2: #131a28;
+  --glass: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --text: #eaf2ff;
+  --muted: #a8b0c2;
+  --accent: #be051d; /* neon mint */
+  --accent-2: #d50b1c; /* electric purple */
+  --shadow: 0 15px 30px rgba(0,0,0,0.35);
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius: 12px;
+  --maxw: 1400px;
+  --speed: 280ms;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(138,43,226,0.25), transparent 60%),
+    radial-gradient(1000px 700px at 110% 0%, rgba(0,245,212,0.15), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  min-height: 100dvh;
+}
+
+/* Utility classes */
+.container { width: min(92%, var(--maxw)); margin-inline: auto; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: 0.9rem 1.25rem; font-weight: 700;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  box-shadow: var(--shadow);
+  transition: transform var(--speed) ease, box-shadow var(--speed) ease, background var(--speed) ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+.btn-primary { border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#051014; }
+
+/* Header */
+header.header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 2rem;
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  position: sticky; top:0; z-index:1000;
+  border-bottom:1px solid var(--border);
+}
+header .logo { font-weight:800; font-size:1.6rem; color: var(--accent); }
+header .nav a { margin-left:1.5rem; padding:.5rem 1rem; border-radius: var(--radius); transition: 0.3s ease; }
+header .nav a.active, header .nav a:hover { background: rgba(255,255,255,0.08); }
+
+/* Hero Section */
+.hero {
+  padding: 5rem 2rem;
+  text-align:center;
+  background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.4));
+  border-bottom:1px solid var(--border);
+}
+/*  */
+.hero{
+        background-image: url(https://i.pinimg.com/1200x/1d/8f/f5/1d8ff57e9e891cc7a27773c471b2c3f0.jpg);
+        background-repeat: no-repeat;
+        width: 100%;
+        background-position: center;
+        background-size:cover;
+    }
+    /*  */
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom:1rem; }
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 60ch; margin-inline:auto; }
+
+/* Games Section */
+.games { padding: 4rem 2rem; max-width: var(--maxw); margin-inline:auto; }
+.section-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom:2rem; text-align:center; color: var(--accent); }
+
+.game-cards {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+/* Single Game Card */
+.game-card {
+  background: var(--glass);
+  border:1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding:1rem;
+  display:flex; flex-direction:column; align-items:center;
+  box-shadow: var(--shadow);
+  transition: transform var(--speed) ease, border-color var(--speed) ease;
+}
+.game-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.25); }
+
+.game-card img { border-radius: var(--radius-lg); margin-bottom:1rem; transition: transform var(--speed) ease; }
+.game-card:hover img { transform: scale(1.05); }
+
+.game-card h3 { font-size:1.3rem; margin-bottom:.5rem; color: var(--accent-2); }
+.game-card p { font-size:.95rem; margin-bottom:1rem; color: var(--muted); text-align:center; }
+.game-card .btn { width:100%; justify-content:center; }
+
+/* Add more games - extend the grid */
+.game-cards .game-card:nth-child(n+5) { display:block; } /* example: shows all extra games */
+/* 
+ */
+  .product-card { display:flex; flex-direction:column; }
+    .product-thumb { position:relative; aspect-ratio: 16/10; overflow:hidden; }
+    .product-thumb img { width:100%; height:100%; object-fit:cover; transform: scale(1.04); transition: transform 300ms ease; }
+    .product-card:hover .product-thumb img { transform: scale(1.1); }
+    .product-body { padding: 1rem; display:flex; flex-direction:column; gap:.5rem; }
+    .price { font-weight:800; background: linear-gradient(135deg, var(--accent), #6afcdf); -webkit-background-clip:text; background-clip:text; color: transparent; }
+
+.cta-strip { display:flex; flex-direction:column; gap: .9rem; align-items:center; text-align:center; padding: 2rem; border-radius: var(--radius-xl); }
+    @media (min-width: 760px){ .cta-strip { flex-direction:row; justify-content:space-between; text-align:left; padding: 2rem 2.2rem; } }
+/* Footer */
+ footer.site-footer { margin-top: 3rem; padding: 2.2rem 0; border-top: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.04)); }
+    .f-grid { display:grid; gap: 1.2rem; grid-template-columns: 1.2fr; }
+    .f-grid a { color: var(--muted); }
+    @media (min-width: 900px){ .f-grid { grid-template-columns: 1.2fr repeat(3, 1fr); } }
+    .copyright { color: var(--muted); margin-top: 1rem; font-size:.95rem; }
+footer.footer {
+  margin-top:3rem; padding:2rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.04));
+}
+footer .socials { margin-top:.8rem; display:flex; justify-content:center; gap:1rem; }
+footer .socials a { color: var(--muted); transition:0.3s ease; }
+footer .socials a:hover { color: var(--accent); }
+@media (prefers-reduced-motion: reduce){
+      html { scroll-behavior: auto; }
+      .btn, .card, .product-thumb img, .feature-card .cover img { transition: none !important; }
+    }
+/* Responsive Grid */
+@media (min-width:700px){ .game-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width:1000px){ .game-cards { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width:1400px){ .game-cards { grid-template-columns: repeat(4, 1fr); } }
+
+/* Animations for fun */
+@keyframes fadeInUp {
+  from { opacity:0; transform: translateY(30px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.game-card { animation: fadeInUp 0.8s ease forwards; }
+
+  </style>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">🎮 Game<span>Zone</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="games.html" class="active">Games</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Discover Our Games</h1>
+      <p>Step into worlds of adventure, competition, and fun. Here’s what we offer:</p>
+    </div>
+  </section>
+
+  <!-- Games Section -->
+  <!-- <section class="games">
+    <h2 class="section-title">Available Games</h2>
+    <div class="game-cards">
+      <div class="game-card">
+        <img src="https://via.placeholder.com/400x250" alt="Action Game" />
+        <h3>Action Quest</h3>
+        <p>Fast-paced battles and endless excitement.</p>
+        <button class="btn">Play Now</button>
+      </div>
+
+      <div class="game-card">
+        <img src="https://via.placeholder.com/400x250" alt="RPG Game" />
+        <h3>Legends of Valor</h3>
+        <p>Epic RPG with immersive storytelling.</p>
+        <button class="btn">Play Now</button>
+      </div>
+
+      <div class="game-card">
+        <img src="https://via.placeholder.com/400x250" alt="Racing Game" />
+        <h3>Speed Racers</h3>
+        <p>High-speed thrills on every track.</p>
+        <button class="btn">Play Now</button>
+      </div>
+
+      <div class="game-card">
+        <img src="https://via.placeholder.com/400x250" alt="Puzzle Game" />
+        <h3>Brain Busters</h3>
+        <p>Challenging puzzles to test your wit.</p>
+        <button class="btn">Play Now</button>
+      </div>
+      
+    </div>
+  </section> -->
+<!-- Games Section -->
+<section class="games">
+  <h2 class="section-title">Available Games</h2>
+  <div class="game-cards">
+    <div class="game-card">
+      <img src="https://i.pinimg.com/1200x/43/83/4b/43834bc5ed2027acdfd709ea5b7c6e0a.jpg" alt="Action Game" />
+      <h3>Monster Phopia</h3>
+      <p>Fast-paced battles and endless excitement.</p>
+      <button class="btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+      <img src="https://i.pinimg.com/736x/cb/e9/76/cbe976124300cd01db5211ae02b0695f.jpg" alt="RPG Game" />
+      <h3>Legends of Valor</h3>
+      <p>Epic RPG with immersive storytelling.</p>
+      <button class="btn">Play Now</button>
+    </div>
+
+    <div class="game-card">
+      <img src="https://i.pinimg.com/736x/2e/30/4c/2e304c4b78e460724f7258b28d40561b.jpg" alt="Racing Game" />
+      <h3>Speed Racers</h3>
+      <p>High-speed thrills on every track.</p>
+      <button class="btn">Play Now</button>
+    </div>
+    <article class="product-card card">
+          <div class="product-thumb">
+            <img src="https://i.pinimg.com/736x/48/35/28/483528c77a19be6735661c5f68a749ea.jpg" alt="Dragon Fury cover art"/>
+          </div>
+          <div class="product-body">
+            <h3 style="margin:.1rem 0">Free fire</h3>
+            <p style="color:var(--muted);">Open‑world raids, co‑op quests, and cinematic boss fights.</p>
+                 <button class="btn">Play Now</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="product-card card">
+          <div class="product-thumb">
+            <img src="https://i.pinimg.com/736x/8b/0b/34/8b0b3466b9538a77dd4876e044299fed.jpg" alt="Shadow Ops cover art"/>
+          </div>
+          <div class="product-body">
+            <h3 style="margin:.1rem 0">Call of duty</h3>
+            <p>Stealth tactical shooter with photoreal maps and night ops.</p>
+                  <button class="btn">Play Now</button>
+          </div>
+        </article>
+    <div class="game-card">
+      <img src="https://i.pinimg.com/1200x/63/e3/9f/63e39fce2f1ec0db886b36f11706a379.jpg" alt="Puzzle Game" />
+      <h3>Brawl Stars</h3>
+      <p>Challenging puzzles to test your wit.</p>
+      <button class="btn">Play Now</button>
+    </div>
+     <article class="product-card card">
+          <div class="product-thumb">
+            <img src="https://i.pinimg.com/736x/ba/1c/79/ba1c796fc180a9a2ea9a3105530f35ee.jpg" alt="Star Rift cover art"/>
+          </div>
+          <div class="product-body">
+            <h3 style="margin:.1rem 0">Among US</h3>
+            <p>Space PvP dogfights with customizable ships and squads.</p>
+                 <button class="btn">Play Now</button>
+              
+          </div>
+        </article>
+
+                <article class="product-card card">
+          <div class="product-thumb">
+            <img src="https://i.pinimg.com/1200x/a2/a4/23/a2a423058852ab940806dbec7eeadb0d.jpg" alt="Neon Drift cover art"/>
+          </div>
+          <div class="product-body">
+            <h3 style="margin:.1rem 0">Mario World</h3>
+            <p>Arcade racing with synthwave vibes and drift physics.</p>
+              <button class="btn">Play Now</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="product-card card">
+          <div class="product-thumb">
+            <img src="https://i.pinimg.com/736x/a0/36/df/a036df1c230919628e00ba56e5878c14.jpg" alt="Mythic Realms cover art"/>
+          </div>
+          <div class="product-body">
+            <h3 style="margin:.1rem 0">Mythic Realms</h3>
+            <p>Story‑rich RPG with branching paths and epic loot.</p>
+                  <button class="btn">Play Now</button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="product-card card">
+          <div class="product-thumb">
+            <img src="https://i.pinimg.com/1200x/0b/74/c2/0b74c2cc7a5976e4bffc8c1766829ac8.jpg" alt="Voxel Builder cover art"/>
+          </div>
+          <div class="product-body">
+            <h3 style="margin:.1rem 0">Voxel Builder</h3>
+            <p>Creative sandbox with procedural worlds and mods.</p>
+                  <button class="btn">Play Now</button>
+          </div>
+        </article>
+      </div>
+
+
+  </section>
+
+    
+        <!-- CTA STRIP -->
+      <div class="glass cta-strip" style="margin-top:1.6rem;">
+        <div>
+          <h3 style="margin:.2rem 0 0">Unlock exclusive skins this weekend</h3>
+          <p class="lead" style="margin:.3rem 0 0;">Join events, climb the ladder, and earn cosmetic drops that actually pop.</p>
+        </div>
+        <a class="btn btn-primary" href="about.html">Learn More</a>
+      </div>
+    
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <div class="brand" style="margin-bottom:.6rem;">
+            <span class="logo" aria-hidden="true"></span>
+            <strong>GameZone</strong>
+          </div>
+          <p class="lead">A polished gaming hub with smooth UI, clean code, and zero clutter.</p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Explore</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="games.html">Games</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Support</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="#">Help Center</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+          </nav>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Social</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="#">Twitter / X</a>
+            <a href="#">YouTube</a>
+            <a href="#">Discord</a>
+          </nav>
+        </div>
+      </div>
+      <div class="copyright">© 2025 GameZone. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Footer -->
+  <!-- <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2025 GamingWorld. All rights reserved.</p>
+      <div class="socials">
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+        <a href="#">Discord</a>
+      </div>
+    </div>
+  </footer> -->
+</body>
+</html>

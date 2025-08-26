@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <style>
+    /* body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: #fff;
+    } */
+      :root {
+  --bg-1: #0b0f17;
+  --bg-2: #131a28;
+  --glass: rgba(255,255,255,0.06);
+  --border: rgba(255,255,255,0.12);
+  --text: #eaf2ff;
+  --muted: #a8b0c2;
+  --accent: #00f5d4; /* neon mint */
+  --accent-2: #8a2be2; /* electric purple */
+  --shadow: 0 15px 30px rgba(0,0,0,0.35);
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+  --radius: 12px;
+  --maxw: 1400px;
+  --speed: 280ms;
+}
+
+    * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% -10%, rgba(138,43,226,0.25), transparent 60%),
+    radial-gradient(1000px 700px at 110% 0%, rgba(0,245,212,0.15), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  min-height: 100dvh;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Utility classes */
+.container { width: min(92%, var(--maxw)); margin-inline: auto; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: 0.9rem 1.25rem; font-weight: 700;
+  border-radius: 999px; border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  box-shadow: var(--shadow);
+  transition: transform var(--speed) ease, box-shadow var(--speed) ease, background var(--speed) ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
+.btn-primary { border-color: transparent; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color:#051014; }
+
+/* Header */
+header.header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:1rem 2rem;
+  backdrop-filter: blur(12px);
+  background: var(--glass);
+  position: sticky; top:0; z-index:1000;
+  border-bottom:1px solid var(--border);
+}
+header .logo { font-weight:800; font-size:1.6rem; color: var(--accent); }
+header .nav a { margin-left:1.5rem; padding:.5rem 1rem; border-radius: var(--radius); transition: 0.3s ease; }
+header .nav a.active, header .nav a:hover { background: rgba(255,255,255,0.08); }
+    header {
+      background: #0f3460;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color:  #00f5d4;;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color:  #00f5d4;;
+    }
+
+    .about-section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      color:  #00f5d4;;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background: #0f3460;
+      padding: 20px;
+      border-radius: 15px;
+      width: 250px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgb(159, 242, 221);
+    }
+
+    .card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid  #00f5d4;;
+    }
+
+    .card h3 {
+      margin: 10px 0;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+    /* * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    } */
+/* 
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    } */
+
+    .contact-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      margin-left: 300px;
+      margin-top: 100px;
+    }
+
+    .contact-container h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid #38bdf8;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      background: #38bdf8;
+      color: #0f172a;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+      transform: scale(1.05);
+    }
+
+    .success-message {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #4ade80;
+      display: none;
+    }
+    .cta-strip { display:flex; flex-direction:column; gap: .9rem; align-items:center; text-align:center; padding: 2rem; border-radius: var(--radius-xl); }
+    @media (min-width: 760px){ .cta-strip { flex-direction:row; justify-content:space-between; text-align:left; padding: 2rem 2.2rem; } }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #0f3460;
+      margin-top: 40px;
+    }
+    /* Footer */
+ footer.site-footer { margin-top: 3rem; padding: 2.2rem 0; border-top: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.04)); }
+    .f-grid { display:grid; gap: 1.2rem; grid-template-columns: 1.2fr; }
+    .f-grid a { color: var(--muted); }
+    @media (min-width: 900px){ .f-grid { grid-template-columns: 1.2fr repeat(3, 1fr); } }
+    .copyright { color: var(--muted); margin-top: 1rem; font-size:.95rem; }
+    /* Responsive tweaks */
+@media (max-width: 768px) {
+  header.header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .nav a {
+    margin: .5rem 0;
+  }
+
+  .contact-container {
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .team {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .f-grid {
+    grid-template-columns: 1fr; /* stack footer */
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  h1, h2 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    font-size: 1rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+footer.footer {
+  margin-top:3rem; padding:2rem;
+  text-align:center;
+  border-top:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.04));
+}
+footer .socials { margin-top:.8rem; display:flex; justify-content:center; gap:1rem; }
+footer .socials a { color: var(--muted); transition:0.3s ease; }
+footer .socials a:hover { color: var(--accent); }
+
+  </style>
+</head>
+<body>
+  <!-- <header>
+    <h1>About Our Gaming World</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header> -->
+  <header class="header">
+    <div class="logo">🎮 Game<span>Zone</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <div class="contact-container">
+    <h1>Contact Us</h1>
+    <form id="contactForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" placeholder="Type your message..." required></textarea>
+      </div>
+      <button type="submit">Send Message</button>
+      <p class="success-message" id="successMsg">✨ Your message has been sent successfully!</p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Fake submit effect
+      successMsg.style.display = "block";
+
+      // Reset form
+      form.reset();
+
+      // Hide success after 4 seconds
+      setTimeout(() => {
+        successMsg.style.display = "none";
+      }, 4000);
+    });
+  </script>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="f-grid">
+        <div>
+          <div class="brand" style="margin-bottom:.6rem;">
+            <span class="logo" aria-hidden="true"></span>
+            <strong>GameZone</strong>
+          </div>
+          <p class="lead">A polished gaming hub with smooth UI, clean code, and zero clutter.</p>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Explore</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="games.html">Games</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Support</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="#">Help Center</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+          </nav>
+        </div>
+        <div>
+          <h4 style="margin:0 0 .6rem;">Social</h4>
+          <nav style="display:grid; gap:.4rem;">
+            <a href="#">Twitter / X</a>
+            <a href="#">YouTube</a>
+            <a href="#">Discord</a>
+          </nav>
+        </div>
+      </div>
+      <div class="copyright">© 2025 GameZone. All rights reserved.</div>
+    </div>
+  </footer>
+  <!-- <footer>
+    <p>&copy; 2025 Gaming World. All rights reserved.</p>
+  </footer> -->
+
+  <script>
+    function showMessage(name) {
+      alert("Meet " + name);
+    }
+  </script>
+</body>
+</html>
